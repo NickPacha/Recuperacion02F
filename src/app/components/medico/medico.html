@@ -1,0 +1,76 @@
+<div class="card p-3 mb-4">
+  <h3>Médicos</h3>
+  <button class="btn btn-success mb-3" (click)="abrirNuevo()">Nuevo Médico</button>
+
+  <table class="table table-bordered">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>CMP</th>
+        <th>Nombres</th>
+        <th>Apellidos</th>
+        <th>Especialidad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of medicos">
+        <td>{{ m.idmedico }}</td>
+        <td>{{ m.cmp }}</td>
+        <td>{{ m.nombres }}</td>
+        <td>{{ m.apellidos }}</td>
+        <td>
+          {{
+            especialidades.find(es => es.idespecialidad === m.idespecialidad)?.nombre
+              || 'Sin asignar'
+          }}
+        </td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="abrirEditar(m)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="eliminar(m.idmedico!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" #modal tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ tituloModal }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="form" (ngSubmit)="guardar()">
+          <div class="mb-3">
+            <label>CMP:</label>
+            <input type="text" class="form-control" formControlName="cmp" />
+          </div>
+          <div class="mb-3">
+            <label>Nombres:</label>
+            <input type="text" class="form-control" formControlName="nombres" />
+          </div>
+          <div class="mb-3">
+            <label>Apellidos:</label>
+            <input type="text" class="form-control" formControlName="apellidos" />
+          </div>
+          <div class="mb-3">
+            <label>Especialidad:</label>
+            <select class="form-select" formControlName="idespecialidad">
+              <option [ngValue]="null">Seleccione...</option>
+              <option *ngFor="let e of especialidades" [ngValue]="e.idespecialidad">
+                {{ e.nombre }}
+              </option>
+            </select>
+          </div>
+          <div class="text-end">
+            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

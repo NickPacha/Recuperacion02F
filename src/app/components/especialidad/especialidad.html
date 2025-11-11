@@ -1,0 +1,48 @@
+<div class="card p-3 mb-4">
+  <h3>Especialidades</h3>
+  <button class="btn btn-primary mb-3" (click)="abrirNuevo()">Nueva Especialidad</button>
+
+  <table class="table table-bordered">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let e of especialidades">
+        <td>{{ e.idespecialidad }}</td>
+        <td>{{ e.nombre }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="abrirEditar(e)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="eliminar(e.idespecialidad!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" #modal tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ tituloModal }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="form" (ngSubmit)="guardar()">
+          <div class="mb-3">
+            <label>Nombre:</label>
+            <input type="text" class="form-control" formControlName="nombre" />
+          </div>
+          <div class="text-end">
+            <button class="btn btn-secondary me-2" type="button" data-bs-dismiss="modal">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
